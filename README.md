@@ -11,7 +11,7 @@ A stunning, professional design portfolio showcasing creative work with dynamic 
 - Responsive typography using Cormorant Garamond and Inter fonts
 
 🎨 **Dynamic Gallery**
-- **Category Filtering**: All, Logos, YouTube Thumbnails, Posters, Reels
+- **Category Filtering**: All, Logos, YouTube Thumbnails, Posters, Reels, Brochures
 - **Smart Sorting**: By date (newest/oldest) or title (A-Z/Z-A)
 - **Layout Modes**: Masonry and Grid views
 - **Live Count**: Real-time item counter
@@ -42,8 +42,9 @@ A stunning, professional design portfolio showcasing creative work with dynamic 
 2. **YouTube Thumbnails** (9 items) - 16:9 aspect ratio
 3. **Posters** (19 items) - 3:4 portrait aspect ratio
 4. **Reels** (10 items) - 9:16 vertical aspect ratio
+5. **Brochures** (4 items) - Interactive PDF viewer
 
-Total: **45 design pieces**
+Total: **49 design pieces**
 
 ## Installation
 
@@ -116,6 +117,13 @@ Click any design to open a full-screen modal with:
 - Design metadata (title, category, date)
 - Smooth animations
 - Easy close functionality
+
+### PDF Brochure Viewer
+Click any brochure card to open an interactive PDF viewer:
+- Full-screen PDF display
+- Native browser PDF controls (zoom, navigation, download)
+- Smooth modal animations
+- Quick close with Escape or close button
 
 ## Performance Optimizations
 

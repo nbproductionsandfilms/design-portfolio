@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { X, Grid3x3, LayoutGrid, Sparkles, Calendar, Hash } from 'lucide-react'
+import { X, Grid3x3, LayoutGrid, Sparkles, Calendar, Hash, FileText } from 'lucide-react'
 import './index.css'
 
 // Portfolio items data
@@ -57,15 +57,22 @@ const portfolioItems = [
   { id: 43, title: "Reel Thumbnail 8", category: "Reels", image: "/reel-thumbnails/IMG-20260112-WA0053.jpg", isReel: true, date: "2026-01" },
   { id: 44, title: "Reel Thumbnail 9", category: "Reels", image: "/reel-thumbnails/IMG-20260112-WA0054.jpg", isReel: true, date: "2026-01" },
   { id: 45, title: "Reel Thumbnail 10", category: "Reels", image: "/reel-thumbnails/IMG-20260112-WA0055.jpg", isReel: true, date: "2026-01" },
+
+  // Brochures
+  { id: 46, title: "Do Dham Package", category: "Brochures", pdfUrl: "/broshures/Do dham Broshure alpine Trekkers.pdf", isBrochure: true, date: "2025-11" },
+  { id: 47, title: "Gokarna Package", category: "Brochures", pdfUrl: "/broshures/Gokarna Broshure.pdf", isBrochure: true, date: "2025-10" },
+  { id: 48, title: "Manali Package", category: "Brochures", pdfUrl: "/broshures/Manali Broshure.pdf", isBrochure: true, date: "2025-09" },
+  { id: 49, title: "Rajasthan Package", category: "Brochures", pdfUrl: "/broshures/Rajasthan Broshure alpine Trekkers.pdf", isBrochure: true, date: "2025-08" },
 ];
 
-const categories = ["All", "Logos", "YouTube Thumbnails", "Posters", "Reels"];
+const categories = ["All", "Logos", "YouTube Thumbnails", "Posters", "Reels", "Brochures"];
 
 type SortOption = "newest" | "oldest" | "title-asc" | "title-desc";
 
 function App() {
   const [activeCategory, setActiveCategory] = useState("All");
   const [selectedItem, setSelectedItem] = useState<number | null>(null);
+  const [selectedPdf, setSelectedPdf] = useState<string | null>(null);
   const [sortBy, setSortBy] = useState<SortOption>("newest");
   const [layoutMode, setLayoutMode] = useState<"masonry" | "grid">("masonry");
 
@@ -145,7 +152,7 @@ function App() {
                   { label: "Total Designs", value: portfolioItems.length },
                   { label: "Categories", value: categories.length - 1 },
                   { label: "Logos", value: portfolioItems.filter(i => i.category === "Logos").length },
-                  { label: "Posters", value: portfolioItems.filter(i => i.category === "Posters").length },
+                  { label: "Brochures", value: portfolioItems.filter(i => i.category === "Brochures").length },
                 ].map((stat, i) => (
                   <motion.div
                     key={stat.label}
@@ -179,8 +186,8 @@ function App() {
                     key={category}
                     onClick={() => setActiveCategory(category)}
                     className={`group relative px-6 py-2.5 text-sm font-medium tracking-wide transition-all duration-300 rounded-full ${activeCategory === category
-                        ? "bg-gradient-gold text-black shadow-lg shadow-primary/30"
-                        : "border border-white/20 text-gray-300 hover:border-primary/50 hover:text-primary"
+                      ? "bg-gradient-gold text-black shadow-lg shadow-primary/30"
+                      : "border border-white/20 text-gray-300 hover:border-primary/50 hover:text-primary"
                       }`}
                   >
                     <span className="relative z-10">{category}</span>
@@ -251,8 +258,8 @@ function App() {
             <motion.div
               layout
               className={`grid gap-6 ${layoutMode === "grid"
-                  ? "grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
-                  : "grid-cols-1 md:grid-cols-2 lg:grid-cols-4"
+                ? "grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
+                : "grid-cols-1 md:grid-cols-2 lg:grid-cols-4"
                 }`}
             >
               <AnimatePresence mode="popLayout">
@@ -269,15 +276,22 @@ function App() {
                       layout: { type: "spring", bounce: 0.2, duration: 0.6 }
                     }}
                     className={`${layoutMode === "masonry" && item.isLogo
-                        ? "lg:col-span-2 lg:row-span-2"
-                        : ""
+                      ? "lg:col-span-2 lg:row-span-2"
+                      : ""
                       }`}
                   >
                     <button
-                      onClick={() => setSelectedItem(item.id)}
+                      onClick={() => {
+                        if (item.isBrochure && item.pdfUrl) {
+                          setSelectedPdf(item.pdfUrl);
+                        } else {
+                          setSelectedItem(item.id);
+                        }
+                      }}
                       className={`group block w-full relative ${item.isThumbnail ? 'aspect-video' :
-                          item.isPoster ? 'aspect-[3/4]' :
-                            item.isReel ? 'aspect-[9/16]' :
+                        item.isPoster ? 'aspect-[3/4]' :
+                          item.isReel ? 'aspect-[9/16]' :
+                            item.isBrochure ? 'aspect-[3/4]' :
                               'aspect-square'
                         } rounded-2xl overflow-hidden text-left transform transition-all duration-500 hover:scale-[1.02]`}
                     >
@@ -288,6 +302,12 @@ function App() {
                             alt={item.title}
                             className="max-w-full max-h-full object-contain transition-all duration-700 group-hover:scale-110 filter drop-shadow-2xl"
                           />
+                        </div>
+                      ) : item.isBrochure ? (
+                        <div className="absolute inset-0 glass flex flex-col items-center justify-center p-8 transition-all duration-700 group-hover:bg-primary/5">
+                          <FileText className="w-24 h-24 text-primary mb-4" />
+                          <h3 className="text-lg font-heading text-white text-center">{item.title}</h3>
+                          <p className="text-sm text-gray-400 mt-2">Click to view PDF</p>
                         </div>
                       ) : (
                         <div className="absolute inset-0">
@@ -367,13 +387,13 @@ function App() {
                         className="max-w-full max-h-full object-contain filter drop-shadow-2xl"
                       />
                     </div>
-                  ) : (
+                  ) : selectedItemData.image ? (
                     <img
                       src={selectedItemData.image}
                       alt={selectedItemData.title}
                       className="max-w-full max-h-full object-contain rounded-3xl shadow-2xl shadow-primary/20"
                     />
-                  )}
+                  ) : null}
                 </div>
 
                 {/* Info Panel */}
@@ -395,6 +415,39 @@ function App() {
                     </div>
                   </div>
                 </div>
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* PDF Viewer Modal */}
+        <AnimatePresence>
+          {selectedPdf && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setSelectedPdf(null)}
+              className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 backdrop-blur-xl p-4"
+            >
+              <motion.div
+                initial={{ scale: 0.9 }}
+                animate={{ scale: 1 }}
+                exit={{ scale: 0.9 }}
+                onClick={(e) => e.stopPropagation()}
+                className="relative w-full max-w-6xl h-[90vh] glass-gold rounded-3xl overflow-hidden shadow-2xl"
+              >
+                <button
+                  onClick={() => setSelectedPdf(null)}
+                  className="absolute top-4 right-4 z-10 p-3 glass-gold rounded-full text-primary hover:bg-primary hover:text-black transition-all duration-300"
+                >
+                  <X className="w-6 h-6" />
+                </button>
+                <iframe
+                  src={selectedPdf}
+                  className="w-full h-full"
+                  title="Brochure PDF Viewer"
+                />
               </motion.div>
             </motion.div>
           )}
