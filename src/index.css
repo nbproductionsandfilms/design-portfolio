@@ -41,7 +41,7 @@
     position: absolute;
     width: 100%;
     height: 200%;
-    background-image: 
+    background-image:
       radial-gradient(1px 1px at 10% 10%, white 100%, transparent),
       radial-gradient(1px 1px at 20% 20%, white 100%, transparent),
       radial-gradient(1px 1px at 30% 45%, white 100%, transparent),
@@ -72,7 +72,7 @@
     position: absolute;
     width: 100%;
     height: 200%;
-    background-image: 
+    background-image:
       radial-gradient(1.5px 1.5px at 15% 25%, rgba(255, 255, 255, 0.9) 100%, transparent),
       radial-gradient(1.5px 1.5px at 35% 65%, rgba(255, 255, 255, 0.8) 100%, transparent),
       radial-gradient(1.5px 1.5px at 55% 15%, rgba(255, 255, 255, 0.9) 100%, transparent),
@@ -92,7 +92,7 @@
     position: absolute;
     width: 100%;
     height: 200%;
-    background-image: 
+    background-image:
       radial-gradient(2px 2px at 20% 40%, rgba(255, 255, 255, 1) 100%, transparent),
       radial-gradient(2px 2px at 60% 20%, rgba(255, 255, 255, 1) 100%, transparent),
       radial-gradient(2px 2px at 80% 60%, rgba(255, 255, 255, 0.95) 100%, transparent),
@@ -104,23 +104,45 @@
   }
 
   @keyframes starsMove1 {
-    from { transform: translateY(0); }
-    to { transform: translateY(-50%); }
+    from {
+      transform: translateY(0);
+    }
+
+    to {
+      transform: translateY(-50%);
+    }
   }
 
   @keyframes starsMove2 {
-    from { transform: translateY(0); }
-    to { transform: translateY(-50%); }
+    from {
+      transform: translateY(0);
+    }
+
+    to {
+      transform: translateY(-50%);
+    }
   }
 
   @keyframes starsMove3 {
-    from { transform: translateY(0); }
-    to { transform: translateY(-50%); }
+    from {
+      transform: translateY(0);
+    }
+
+    to {
+      transform: translateY(-50%);
+    }
   }
 
   @keyframes twinkle {
-    0%, 100% { opacity: 0.6; }
-    50% { opacity: 1; }
+
+    0%,
+    100% {
+      opacity: 0.6;
+    }
+
+    50% {
+      opacity: 1;
+    }
   }
 
   /* Shooting stars */
@@ -170,13 +192,16 @@
       opacity: 0;
       transform: translate(0, 0) rotate(-45deg);
     }
+
     2% {
       opacity: 1;
     }
+
     8% {
       opacity: 0;
       transform: translate(200px, 200px) rotate(-45deg);
     }
+
     100% {
       opacity: 0;
       transform: translate(200px, 200px) rotate(-45deg);
@@ -226,11 +251,11 @@
   }
 
   .glass {
-    @apply bg-black/40 backdrop-blur-xl border border-white/10;
+    @apply bg-black/60 border border-white/10;
   }
 
   .glass-gold {
-    @apply bg-primary/5 backdrop-blur-xl border border-primary/20;
+    @apply bg-black/80 border border-primary/20;
   }
 }
 
@@ -244,6 +269,7 @@
       opacity: 0;
       transform: translateY(30px);
     }
+
     to {
       opacity: 1;
       transform: translateY(0);
@@ -254,6 +280,7 @@
     from {
       opacity: 0;
     }
+
     to {
       opacity: 1;
     }
@@ -264,6 +291,7 @@
       opacity: 0;
       transform: scale(0.95);
     }
+
     to {
       opacity: 1;
       transform: scale(1);
